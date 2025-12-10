@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Hub Prototype</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            background: #1a1a1a;
+            color: #999;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #tooltip {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(60, 60, 60, 0.9);
+            padding: 15px 25px;
+            border: 1px solid #666;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 14px;
+        }
+
+        #tooltip.visible {
+            opacity: 1;
+        }
+
+        #season-label {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(60, 60, 60, 0.9);
+            padding: 10px 20px;
+            border: 1px solid #666;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        #season-label.visible {
+            opacity: 1;
+        }
+
+        #back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(60, 60, 60, 0.9);
+            padding: 10px 20px;
+            border: 1px solid #666;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 14px;
+            color: #ccc;
+            display: none;
+        }
+
+        #back-button:hover {
+            background: rgba(80, 80, 80, 0.9);
+        }
+
+        #instructions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(60, 60, 60, 0.9);
+            padding: 15px;
+            border: 1px solid #666;
+            border-radius: 4px;
+            z-index: 100;
+            font-size: 12px;
+            color: #999;
+            max-width: 200px;
+        }
+
+        #instructions div {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="tooltip">
+        Hover → shows: Drag / Click / Shake
+    </div>
+
+    <div id="season-label"></div>
+
+    <div id="back-button">← Back to Tree Hub</div>
+
+    <div id="instructions">
+        <div><strong>Controls:</strong></div>
+        <div>• Click leaf to enter season</div>
+        <div>• Shift + Drag to rotate</div>
+        <div>• Scroll to zoom</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="tree-hub.js"></script>
+</body>
+</html>
